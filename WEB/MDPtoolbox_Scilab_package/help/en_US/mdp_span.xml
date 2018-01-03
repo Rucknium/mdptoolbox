@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<refentry version="5.0-subset Scilab" xml:id="mdp_span" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:db="http://docbook.org/ns/docbook">
+  <info>
+    <pubdate>Page created on July 31, 2001. Last update on November 16,
+    2009.</pubdate>
+  </info>
+
+  <refnamediv>
+    <refname>mdp_span</refname>
+
+    <refpurpose>Computes the span of a vector.</refpurpose>
+  </refnamediv>
+
+  <refsynopsisdiv>
+    <title>Calling Sequence</title>
+
+    <synopsis>sp = span(W)</synopsis>
+  </refsynopsisdiv>
+
+  <refsection>
+    <title>Description</title>
+
+    <para>mdp_span computes the span of the W vector: </para>
+
+    <para> max W(s) - min W(s)</para>
+  </refsection>
+
+  <refsection>
+    <title>Arguments</title>
+
+    <variablelist>
+      <varlistentry>
+        <term>W</term>
+
+        <listitem>
+          <para>a vector.</para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </refsection>
+
+  <refsection>
+    <title>Evaluation</title>
+
+    <variablelist>
+      <varlistentry>
+        <term>sp</term>
+
+        <listitem>
+          <para>the value of the span of the W vector.</para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </refsection>
+
+  <refsection>
+    <title>Examples</title>
+
+    <programlisting role="example">-&gt; W = [1; 2; 3; 4];
+
+-&gt; sp = mdp_span(W)
+sp =
+   3</programlisting>
+  </refsection>
+
+  <refsection>
+    <title>Authors</title>
+
+    <simplelist type="vert">
+      <member>Iadine Chadès, Marie-Josée Cros, Frédérick Garcia, Régis
+      Sabbadin - INRA</member>
+    </simplelist>
+  </refsection>
+</refentry>

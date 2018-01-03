@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<refentry version="5.0-subset Scilab" xml:id="mdp_check_square_stochas"
+          xml:lang="en" xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:db="http://docbook.org/ns/docbook">
+  <info>
+    <pubdate>Page created on July 31, 2001. Last update on November 16,
+    2009.</pubdate>
+  </info>
+
+  <refnamediv>
+    <refname>mdp_check_square_stochas</refname>
+
+    <refpurpose>Checks whether a matrix is square and stochastic.</refpurpose>
+  </refnamediv>
+
+  <refsynopsisdiv>
+    <title>Calling Sequence</title>
+
+    <synopsis>error_msg = mdp_check_square_stochas (T)</synopsis>
+  </refsynopsisdiv>
+
+  <refsection>
+    <title>Description</title>
+
+    <para>mdp_check_square_stochas checks if the matrix (T) is square and
+    stochastic (sums of rows equal to 1).</para>
+
+    <para>If it is the case, the function returns an empty error message. In
+    the opposite case, the function returns an error message describing the
+    problem.</para>
+  </refsection>
+
+  <refsection>
+    <title>Arguments</title>
+
+    <variablelist>
+      <varlistentry>
+        <term>T</term>
+
+        <listitem>
+          <para>a matrix.</para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </refsection>
+
+  <refsection>
+    <title>Evaluation</title>
+
+    <variablelist>
+      <varlistentry>
+        <term>error_msg</term>
+
+        <listitem>
+          <para>error message.</para>
+
+          <para>error_msg is a character string which is empty if the matrix
+          is square and stochastic. In the opposite case, the variable
+          contains problem information. </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </refsection>
+
+  <refsection>
+    <title>Examples</title>
+
+    <programlisting role="example">-&gt; T = [0.6116 0.3884;  0 1.0000];
+
+-&gt; error_msg = mdp_check_square_stochas(T)
+error_msg =</programlisting>
+  </refsection>
+
+  <refsection>
+    <title>Authors</title>
+
+    <simplelist type="vert">
+      <member>Iadine Chadès, Marie-Josée Cros, Frédérick Garcia, Régis
+      Sabbadin - INRA</member>
+    </simplelist>
+  </refsection>
+</refentry>

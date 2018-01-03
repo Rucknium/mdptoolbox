@@ -1,0 +1,17 @@
+DONE
+- in the documentation add 'es' for Markov Decision Process*es*
+- add 's' for backward*s* induction algorithm
+- in DOCUMENTATION replace 'finite horizon' by *backwards induction*
+- replace images of INRA and MIA by new ones (the ones of the WEB page)
+- use speye(S,S) instead of sparse(eye(S,S))
+- use speye instead of eye (mdp_LP)
+- shorter web address: http://inra.fr/mia/T/MDPtoolbox everywhere
+- update BIA site address: http://mia.toulouse.inra.fr
+- update the notation description in the README file
+- use a CSS for HTML pages
+
+
+
+LOG
+- the MATLAB documentation is copied in the WEB directory so the links are OK
+- CVS command to tag version: cvs tag v4_0b_31oct12

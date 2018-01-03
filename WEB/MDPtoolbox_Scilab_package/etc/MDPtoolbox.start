@@ -1,0 +1,28 @@
+warning_mode = warning('query');
+warning('off');
+
+disp('Start MDPtoolbox');
+
+etc_tlbx = get_absolute_file_path('MDPtoolbox.start');
+etc_tlbx = getshortpathname(etc_tlbx);
+
+root_tlbx = strncpy( etc_tlbx, length(etc_tlbx)-length('\etc\') );
+
+pathmacros = pathconvert( root_tlbx ) + 'macros'+ filesep();
+
+disp('Load macros');
+//Load  functions library
+MDPtoolboxlib = lib(pathmacros);
+
+disp('Load help');
+
+//add help chapter
+path_addchapter = root_tlbx + "/jar/";
+if ( fileinfo(path_addchapter) <> [] ) then
+  add_help_chapter('MDPtoolbox', path_addchapter, %F);
+  clear add_help_chapter;
+end
+// ====================================================================
+clear warning_mode path_addchapte root_tlbx etc_tlbx pathmacros pathconvert;
+// ====================================================================
+

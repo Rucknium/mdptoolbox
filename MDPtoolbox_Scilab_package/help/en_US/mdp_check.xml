@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<refentry version="5.0-subset Scilab" xml:id="mdp_check" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:db="http://docbook.org/ns/docbook">
+  <info>
+    <pubdate>mdp_check.Page created on July 31, 2001. Last update on November
+    16, 2009.</pubdate>
+  </info>
+
+  <refnamediv>
+    <refname>mdp_check</refname>
+
+    <refpurpose>Checks the validity of a MDP.</refpurpose>
+  </refnamediv>
+
+  <refsynopsisdiv>
+    <title>Calling Sequence</title>
+
+    <synopsis>error_msg = mdp_check (P, R)</synopsis>
+  </refsynopsisdiv>
+
+  <refsection>
+    <title>Description</title>
+
+    <para>mdp_check checks whether the MDP defined by the transition
+    probability array (P) and the reward matrix (R) is valid. If P and R are
+    correct, the function returns an empty error message.</para>
+
+    <para>In the opposite case, the function returns an error message
+    describing the problem.</para>
+  </refsection>
+
+  <refsection>
+    <title>Arguments</title>
+
+    <variablelist>
+      <varlistentry>
+        <term>P</term>
+
+        <listitem>
+          <para>transition probability array.</para>
+
+          <para>P can be a 3 dimensions array (SxSxA) or a list (1xA), each
+          list element containing a sparse matrix (SxS). </para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>R</term>
+
+        <listitem>
+          <para>reward array.</para>
+
+          <para>R can be a 3 dimensions array (SxSxA) or a list (1xA), each
+          list element containing a sparse matrix (SxS) or a 2D array (SxA)
+          possibly sparse. </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </refsection>
+
+  <refsection>
+    <title>Evaluation</title>
+
+    <variablelist>
+      <varlistentry>
+        <term>error_msg</term>
+
+        <listitem>
+          <para>error message.</para>
+
+          <para>error_msg is a character string which is empty if the MDP is
+          valid. In the opposite case, the variable contains problem
+          information.</para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </refsection>
+
+  <refsection>
+    <title>Examples</title>
+
+    <programlisting role="example">-&gt; P = list()
+-&gt; P(1) = [ 0.5 0.5;   0.8 0.2 ];
+-&gt; P(2) = [ 0 1;   0.1 0.9 ];
+-&gt; R = [ 5 10;   -1 2 ];
+-&gt; error_msg = mdp_check (P, R)
+error_msg =
+
+In the above example, P can be a list containing sparse matrices:
+-&gt; P(1) = sparse([ 0.5 0.5  0.8 0.2 ]);
+-&gt; P(2) = sparse([ 0 1;  0.1 0.9 ]);
+The function call is unchanged.</programlisting>
+  </refsection>
+
+  <refsection>
+    <title>Authors</title>
+
+    <simplelist type="vert">
+      <member>Iadine Chadès, Marie-Josée Cros, Frédérick Garcia, Régis
+      Sabbadin - INRA</member>
+    </simplelist>
+  </refsection>
+</refentry>

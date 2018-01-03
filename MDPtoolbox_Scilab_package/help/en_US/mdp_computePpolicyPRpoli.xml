@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<refentry version="5.0-subset Scilab" xml:id="mdp_computePpolicyPRpoli"
+          xml:lang="en" xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:db="http://docbook.org/ns/docbook">
+  <info>
+    <pubdate>Page created on July 31, 2001. Last update on November 16,
+    2009.</pubdate>
+  </info>
+
+  <refnamediv>
+    <refname>mdp_computePpolicyPRpoli</refname>
+
+    <refpurpose>Computes the transition matrix and the reward matrix for a
+    given policy.</refpurpose>
+  </refnamediv>
+
+  <refsynopsisdiv>
+    <title>Calling Sequence</title>
+
+    <synopsis>[Ppolicy, PRpolicy] = mdp_computePpolicyPRpoli(P, R, policy)</synopsis>
+  </refsynopsisdiv>
+
+  <refsection>
+    <title>Description</title>
+
+    <para>mdp_computePpolicyPRpoli computes the state transition matrix and
+    the reward matrix of a policy, given a probability matrix P and a reward
+    matrix R.</para>
+  </refsection>
+
+  <refsection>
+    <title>Arguments</title>
+
+    <variablelist>
+      <varlistentry>
+        <term>P</term>
+
+        <listitem>
+          <para>transition probability array.</para>
+
+          <para>P can be a 3 dimensions array (SxSxA) or a list (1xA), each
+          list element containing a sparse matrix (SxS).</para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>R</term>
+
+        <listitem>
+          <para>reward array.</para>
+
+          <para>R can be a 3 dimensions array (SxSxA) or a list (1xA), each
+          list element containing a sparse matrix (SxS) or a 2D array (SxA)
+          possibly sparse.</para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>policy</term>
+
+        <listitem>
+          <para>a policy.</para>
+
+          <para>policy is a (Sx1) vector of integer representing
+          actions.</para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </refsection>
+
+  <refsection>
+    <title>Evaluation</title>
+
+    <variablelist>
+      <varlistentry>
+        <term>Ppolicy</term>
+
+        <listitem>
+          <para>transition probability array of the policy.</para>
+
+          <para>Ppolicy is a (SxS) matrix.</para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>R</term>
+
+        <listitem>
+          <para>reward matrix of the policy.</para>
+
+          <para>PRpolicy is a (Sx1) vector.</para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </refsection>
+
+  <refsection>
+    <title>Examples</title>
+
+    <programlisting role="example">-&gt; P = list();
+-&gt; P(1) = [0.6116 0.3884;  0 1.0000];
+-&gt; P(2) = [0.6674 0.3326;  0 1.0000];
+-&gt; R = list();
+-&gt; R(1) = [-0.2433 0.7073;  0 0.1871];
+-&gt; R(2) = [-0.0069 0.6433;  0 0.2898];
+-&gt; policy = [2; 2];
+-&gt; [Ppolicy, PRpolicy] = mdp_computePpolicyPRpoli(P, R, policy)
+PRpolicy =
+   0.2093565
+   0.2898
+Ppolicy =
+   0.6674    0.3326
+            0    1
+
+In the above example, P can be a list containing sparse matrices:
+-&gt; P(1) = sparse([0.6116 0.3884;  0 1.0000]);
+-&gt; P(2) = sparse([0.6674 0.3326;  0 1.0000]);
+The function call is unchanged.</programlisting>
+  </refsection>
+
+  <refsection>
+    <title>Authors</title>
+
+    <simplelist type="vert">
+      <member>Iadine Chadès, Marie-Josée Cros, Frédérick Garcia, Régis
+      Sabbadin - INRA</member>
+    </simplelist>
+  </refsection>
+</refentry>

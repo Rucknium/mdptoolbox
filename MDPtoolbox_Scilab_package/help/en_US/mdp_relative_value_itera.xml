@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<refentry version="5.0-subset Scilab" xml:id="mdp_relative_value_itera"
+          xml:lang="en" xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:db="http://docbook.org/ns/docbook">
+  <info>
+    <pubdate>Page created on July 31, 2001. Last update on October 31,
+    2012.</pubdate>
+  </info>
+
+  <refnamediv>
+    <refname>mdp_relative_value_itera</refname>
+
+    <refpurpose>Solves MDP with average reward with relative value iteration
+    algorithm.</refpurpose>
+  </refnamediv>
+
+  <refsynopsisdiv>
+    <title>Calling Sequence</title>
+
+    <synopsis>[policy, average_reward, cpu_time] = mdp_relative_value_itera
+    (P, R) [policy, average_reward, cpu_time] = mdp_relative_value_itera (P,
+    R, epsilon) [policy, average_reward, cpu_time] = mdp_relative_value_itera
+    (P, R, epsilon, max_iter) </synopsis>
+  </refsynopsisdiv>
+
+  <refsection>
+    <title>Description</title>
+
+    <para>mdp_relative_value_itera applies the relative value iteration
+    algorithm to solve MDP with average reward. The algorithm consists in
+    solving optimality equations iteratively. </para>
+
+    <para>Iterating is stopped when an epsilon-optimal policy is found or
+    after a specified number (max_iter) of iterations. </para>
+
+    <para>This fonction uses verbose and silent modes. In verbose mode, the
+    function displays the span of (Un+1-Un) for each iteration. </para>
+  </refsection>
+
+  <refsection>
+    <title>Arguments</title>
+
+    <variablelist>
+      <varlistentry>
+        <term>P</term>
+
+        <listitem>
+          <para>transition probability array.</para>
+
+          <para>P can be a 3 dimensions array (SxSxA) or a list (1xA), each
+          list element containing a sparse matrix (SxS).</para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>R</term>
+
+        <listitem>
+          <para>reward array.</para>
+
+          <para>R can be a 3 dimensions array (SxSxA) or a list (1xA), each
+          list element containing a sparse matrix (SxS) or a 2D array (SxA)
+          possibly sparse.</para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>epsilon (optional)</term>
+
+        <listitem>
+          <para>search for an epsilon-optimal policy.</para>
+
+          <para>epsilon is a real in [0; 1]. </para>
+
+          <para>By default, epsilon is set to 0.01. </para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>max_iter (optional)</term>
+
+        <listitem>
+          <para>maximum number of iterations to be done.</para>
+
+          <para>max_iter is an integer greater than 0.</para>
+
+          <para>By default, max_iter is set to 1000.</para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </refsection>
+
+  <refsection>
+    <title>Evaluation</title>
+
+    <variablelist>
+      <varlistentry>
+        <term>policy</term>
+
+        <listitem>
+          <para>optimal policy.</para>
+
+          <para>policy is a (Sx1) vector. Each element is an integer
+          corresponding to an action which maximizes the value function.
+          </para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>average_reward</term>
+
+        <listitem>
+          <para>average reward of the optimal policy.</para>
+
+          <para>average_reward is a real. </para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>cpu_time</term>
+
+        <listitem>
+          <para>CPU time used to run the program.</para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </refsection>
+
+  <refsection>
+    <title>Examples</title>
+
+    <programlisting role="example">-&gt; P = list(); -&gt; P(1) = [ 0.5 0.5;
+    0.8 0.2 ]; -&gt; P(2) = [ 0 1; 0.1 0.9 ]; -&gt; R = [ 5 10; -1 2 ]; -&gt;
+    [policy, average_reward, cpu_time] = mdp_relative_value_itera(P, R)
+    cpu_time = 0.1200 average_reward = 3.8852352 policy = 2 1 -&gt;
+    mdp_verbose() // set verbose mode -&gt; [policy, average_reward] =
+    mdp_relative_value_itera(P, R) Iteration U_variation 1 8 2 3.4 3 2.72 4
+    2.176 5 1.7408 6 1.39264 7 1.114112 8 0.8912896 9 0.7130317 10 0.5704253
+    11 0.4563403 12 0.3650722 13 0.2920578 14 0.2336462 15 0.1869170 16
+    0.1495336 17 0.1196269 18 0.0957015 19 0.0765612 20 0.0612490 21 0.0489929
+    22 0.0391993 23 0.0313595 24 0.0250876 25 0.0200701 26 0.0160560 27
+    0.0128448 28 0.01 02759 29 0.0082207 MDP Toolbox : iterations stopped,
+    epsilon-optimal policy found average_reward = 3.8852 policy = 2 1
+    </programlisting>
+  </refsection>
+
+  <refsection>
+    <title>Authors</title>
+
+    <simplelist type="vert">
+      <member>Iadine Chadès, Marie-Josée Cros, Frédérick Garcia, Régis
+      Sabbadin - INRA</member>
+    </simplelist>
+  </refsection>
+</refentry>

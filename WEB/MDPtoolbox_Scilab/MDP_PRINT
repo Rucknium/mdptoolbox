@@ -1,0 +1,44 @@
+# -------------------------------------------------------------------------
+# File    : MDP_PRINT
+# Action  : Print files of MDP Toolbox
+# -------------------------------------------------------------------------
+#  MDP Toolbox, INRA, BIA Toulouse, France
+# -------------------------------------------------------------------------
+
+a2ps README
+
+# examples of MDP
+a2ps mdp_example_rand.sci
+a2ps mdp_example_forest.sci
+
+# resolution
+a2ps mdp_finite_horizon.sci
+a2ps mdp_value_iteration.sci   
+a2ps mdp_value_iterationGS.sci
+a2ps mdp_policy_iteration.sci 
+a2ps mdp_policy_iteration_modified.sci 
+a2ps mdp_LP.sci 
+a2ps mdp_relative_value_iteration.sci
+a2ps mdp_Q_learning.sci
+
+
+# utilities
+a2ps mdp_eval_policy_iterative.sci
+a2ps mdp_eval_policy_matrix.sci
+a2ps mdp_eval_policy_TD_0.sci
+a2ps mdp_eval_policy_optimality.sci
+a2ps mdp_bellman_operator.sci
+a2ps mdp_computePR.sci
+a2ps mdp_computePpolicyPRpolicy.sci 
+a2ps mdp_span.sci
+
+# (add-on)
+a2ps mdp_verbose.sci
+a2ps mdp_silent.sci
+a2ps mdp_check_square_stochastic.sci
+a2ps mdp_check.sci 
+a2ps mdp_value_iteration_bound_iter.sci
+
+# development
+a2ps TEST.sci
+a2ps MDP_PRINT

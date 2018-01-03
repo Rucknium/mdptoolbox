@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<refentry version="5.0-subset Scilab" xml:id="mdp_example_forest"
+          xml:lang="en" xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:db="http://docbook.org/ns/docbook">
+  <info>
+    <pubdate>Page created on July 31, 2001. Last update on November 16,
+    2009.</pubdate>
+  </info>
+
+  <refnamediv>
+    <refname>mdp_example_forest</refname>
+
+    <refpurpose>Generates a simple MDP example of forest management
+    problem.</refpurpose>
+  </refnamediv>
+
+  <refsynopsisdiv>
+    <title>Calling Sequence</title>
+
+    <synopsis>[P, R] = mdp_example_forest ()
+[P, R] = mdp_example_forest (S)
+[P, R] = mdp_example_forest (S, r1)
+[P, R] = mdp_example_forest (S, r1, r2)
+[P, R] = mdp_example_forest (S, r1, r2, p)</synopsis>
+  </refsynopsisdiv>
+
+  <refsection>
+    <title>Description</title>
+
+    <para>mdp_example_forest generates a transition probability (SxSxA) array
+    P and a reward (SxA) matrix R that model the following problem.</para>
+
+    <para>A forest is managed by two actions: Wait and Cut.</para>
+
+    <para>An action is decided each year with first the objective to maintain
+    an old forest for wildlife and second to make money selling cut
+    wood.</para>
+
+    <para>Each year there is a probability p that a fire burns the
+    forest.</para>
+
+    <para></para>
+
+    <para>Here is the modelisation of this problem.</para>
+
+    <para>Let {1, ... S} be the states of the forest. the Sth state being the
+    oldest.</para>
+
+    <para>Let Wait be action 1 and Cut action 2.</para>
+
+    <para>After a fire, the forest is in the youngest state, that is state
+    1.</para>
+
+    <para>The transition array P and the reward matrix R can then be defined
+    as described in the web page
+    http://www.inra.fr/mia/T/MDPtoolbox/mdp_example_forest.html.</para>
+  </refsection>
+
+  <refsection>
+    <title>Arguments</title>
+
+    <variablelist>
+      <varlistentry>
+        <term>S (optional)</term>
+
+        <listitem>
+          <para>number of states.</para>
+
+          <para>S is an integer greater than 0.</para>
+
+          <para>By default, S is set to 3.</para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>r1 (optional)</term>
+
+        <listitem>
+          <para>reward when forest is in the oldest state and action Wait is
+          performed.</para>
+
+          <para>r1 is a real greater than 0.</para>
+
+          <para>By default, r1 is set to 4..</para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>r2 (optional)</term>
+
+        <listitem>
+          <para>reward when forest is in the oldest state and action Cut is
+          performed.</para>
+
+          <para>r2 is a real greater than 0.</para>
+
+          <para>By default, r2 is set to 2.</para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>p (optional)</term>
+
+        <listitem>
+          <para>probability of wildfire occurence.</para>
+
+          <para>p is a real in ]0, 1[.</para>
+
+          <para>By default, p is set to 0.1.</para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </refsection>
+
+  <refsection>
+    <title>Evaluation</title>
+
+    <variablelist>
+      <varlistentry>
+        <term>P</term>
+
+        <listitem>
+          <para>transition probability array.</para>
+
+          <para>P is a (SxSxA) array.</para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>R</term>
+
+        <listitem>
+          <para>reward matrix.</para>
+
+          <para>R is a (SxA) matrix.</para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </refsection>
+
+  <refsection>
+    <title>Examples</title>
+
+    <programlisting role="example">&gt;&gt; [P, R]=mdp_example_forest()
+P(:,:,1) =
+   0.1000   0.9000            0
+   0.1000            0   0.9000
+   0.1000            0   0.9000
+P(:,:,2) =
+   1   0   0
+   1   0   0
+   1   0   0
+R =
+   0   0
+   0   1
+   4   2</programlisting>
+  </refsection>
+
+  <refsection>
+    <title>Authors</title>
+
+    <simplelist type="vert">
+      <member>Iadine Chadès, Marie-Josée Cros, Frédérick Garcia, Régis
+      Sabbadin - INRA</member>
+    </simplelist>
+  </refsection>
+</refentry>

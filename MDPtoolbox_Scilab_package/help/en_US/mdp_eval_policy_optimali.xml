@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<refentry version="5.0-subset Scilab" xml:id="mdp_eval_policy_optimali"
+          xml:lang="en" xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:db="http://docbook.org/ns/docbook">
+  <info>
+    <pubdate>Page created on July 31, 2001. Last update on November 16,
+    2009.</pubdate>
+  </info>
+
+  <refnamediv>
+    <refname>mdp_eval_policy_optimali</refname>
+
+    <refpurpose>Determines sets of 'near optimal' actions for all
+    states.</refpurpose>
+  </refnamediv>
+
+  <refsynopsisdiv>
+    <title>Calling Sequence</title>
+
+    <synopsis>[multiple, optimal_actions] = mdp_eval_policy_optimali(P, R, discount, Vpolicy)</synopsis>
+  </refsynopsisdiv>
+
+  <refsection>
+    <title>Description</title>
+
+    <para>For some states, the evaluation of the value function may give close
+    results for different actions. It is interesting to identify those states
+    for which several actions have a value function very close the optimal one
+    (i.e. less than 0.01 different). We called this the search for near
+    optimal actions in each state.</para>
+  </refsection>
+
+  <refsection>
+    <title>Arguments</title>
+
+    <variablelist>
+      <varlistentry>
+        <term>P</term>
+
+        <listitem>
+          <para>transition probability array.</para>
+
+          <para>P can be a 3 dimensions array (SxSxA) or a list (1xA), each
+          list element containing a sparse matrix (SxS).</para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>R</term>
+
+        <listitem>
+          <para>reward array.</para>
+
+          <para>R can be a 3 dimensions array (SxSxA) or a list (1xA), each
+          list element containing a sparse matrix (SxS) or a 2D array (SxA)
+          possibly sparse.</para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>discount</term>
+
+        <listitem>
+          <para>discount factor.</para>
+          <para>discount is a real which belongs to [0; 1[.</para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>Vpolicy</term>
+
+        <listitem>
+          <para>value function of the optimal policy.</para>
+
+          <para>Vpolicy is a (Sx1) vector.</para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </refsection>
+
+  <refsection>
+    <title>Evaluation</title>
+
+    <variablelist>
+      <varlistentry>
+        <term>multiple</term>
+
+        <listitem>
+          <para>existence of at least two 'nearly' optimal actions for a
+          state.</para>
+
+          <para>multiple is egal to %T when at least one state has several
+          epsilon-optimal actions, %F if not.</para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>optimal_actions</term>
+
+        <listitem>
+          <para>actions 'nearly' optimal for each state.</para>
+
+          <para>optimal_actions is a (SxA) boolean matrix whose element
+          optimal_actions(s, a) is %T if the action a is 'nearly' optimal
+          being in state s and %F if not.</para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </refsection>
+
+  <refsection>
+    <title>Examples</title>
+
+    <programlisting role="example">-&gt; P = list();
+-&gt; P(1) = [ 0.5 0.5;   0.8 0.2 ];
+-&gt; P(2) = [ 0 1;   0.1 0.9 ];
+-&gt; R = [ 5 10;   -1 2 ];
+-&gt; Vpolicy = [ 42.4419;   36.0465 ];
+-&gt; [multiple, optimal_actions] = mdp_eval_policy_optimali(P, R, 0.9, Vpolicy)
+optimal_actions =
+   F   T
+   T   F
+multiple =
+   F
+
+In the above example, P can be a list containing sparse matrices:
+-&gt; P(1) = sparse([ 0.5 0.5;  0.8 0.2 ]);
+-&gt; P(2) = sparse([ 0 1;  0.1 0.9 ]);
+The function call is unchanged.</programlisting>
+  </refsection>
+
+  <refsection>
+    <title>Authors</title>
+
+    <simplelist type="vert">
+      <member>Iadine Chadès, Marie-Josée Cros, Frédérick Garcia, Régis
+      Sabbadin - INRA</member>
+    </simplelist>
+  </refsection>
+</refentry>

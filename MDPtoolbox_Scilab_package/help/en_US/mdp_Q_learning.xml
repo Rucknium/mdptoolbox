@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<refentry version="5.0-subset Scilab" xml:id="mdp_Q_learning" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:db="http://docbook.org/ns/docbook">
+  <info>
+    <pubdate>Page created on July 31, 2001. Last update on November 16,
+    2009.</pubdate>
+  </info>
+
+  <refnamediv>
+    <refname>mdp_Q_learning</refname>
+
+    <refpurpose>Solves discounted MDP with the Q-learning algorithm
+    (Reinforcement learning).</refpurpose>
+  </refnamediv>
+
+  <refsynopsisdiv>
+    <title>Calling Sequence</title>
+
+    <synopsis>[Q, V, policy, mean_discrepancy] = mdp_Q_learning(P, R, discount)
+[Q, V, policy, mean_discrepancy] = mdp_Q_learning(P, R, discount, N)</synopsis>
+  </refsynopsisdiv>
+
+  <refsection>
+    <title>Description</title>
+
+    <para>mdp_Q_learning computes the Q matrix, the mean discrepancy and gives
+    the optimal value function and the optimal policy when allocated enough
+    iterations. It uses an iterative method.</para>
+
+    <para>No additional display in verbose mode.</para>
+  </refsection>
+
+  <refsection>
+    <title>Arguments</title>
+
+    <variablelist>
+      <varlistentry>
+        <term>P</term>
+
+        <listitem>
+          <para>transition probability array.</para>
+
+          <para>P can be a 3 dimensions array (SxSxA) or a list (1xA), each
+          list element containing a sparse matrix (SxS).</para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>R</term>
+
+        <listitem>
+          <para>reward array.</para>
+
+          <para>R can be a 3 dimensions array (SxSxA) or a list (1xA), each
+          list element containing a sparse matrix (SxS) or a 2D array (SxA)
+          possibly sparse.</para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>discount</term>
+
+        <listitem>
+          <para>discount factor.</para>
+
+          <para>discount is a real which belongs to [0; 1[.</para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>N (optional)</term>
+
+        <listitem>
+          <para>number of iterations to perform.</para>
+
+          <para>N is an integer that must be greater than the default
+          value.</para>
+
+          <para>By default, N is set to 10000.</para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </refsection>
+
+  <refsection>
+    <title>Evaluation</title>
+
+    <variablelist>
+      <varlistentry>
+        <term>Q</term>
+
+        <listitem>
+          <para>an action-value function that gives the expected utility of
+          taking a given action in a given state and following an optimal
+          policy thereafter.</para>
+
+          <para>Q is a (SxA) matrix.</para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>mean_discrepancy</term>
+
+        <listitem>
+          <para>discrepancy means over 100 iterations.</para>
+
+          <para>mean_discrepancy is a vector of V discrepancy mean over 100
+          iterations. Then the length of the vector for the default value of N
+          is 100.</para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>V</term>
+
+        <listitem>
+          <para>value function.</para>
+
+          <para>V is a (Sx1) vector.</para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>policy</term>
+
+        <listitem>
+          <para>policy.</para>
+
+          <para>policy is a (Sx1) vector. Each element is an integer
+          corresponding to an action which maximizes the value
+          function.</para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </refsection>
+
+  <refsection>
+    <title>Examples</title>
+
+    <programlisting role="example">-&gt; // to reproduce the following example, it is necessary to init the pseudorandom number generator
+-&gt; grand('setsd',ones(625,1))
+
+-&gt; P = list();
+-&gt; P(1) = [ 0.5 0.5;   0.8 0.2 ];
+-&gt; P(2) = [ 0 1;   0.1 0.9 ];
+-&gt; R = [ 5 10;   -1 2 ];
+
+-&gt; [Q, V, policy, mean_discrepancy] = mdp_Q_learning(P, R, 0.9);
+-&gt; Q
+Q =
+   39.829611    3.6570905
+   19.883102    22.363265
+-&gt; V
+V =
+   39.829611
+   22.363265
+-&gt; policy
+policy =
+   1
+   2
+-&gt;plot2d(mean_discrepancy)
+(graph visualization not shown)
+
+In the above example, P can be a list containing sparse matrices:
+-&gt; P(1) = sparse([ 0.5 0.5;  0.8 0.2 ]);
+-&gt; P(2) = sparse([ 0 1;  0.1 0.9 ]);
+The function call is unchanged.</programlisting>
+  </refsection>
+
+  <refsection>
+    <title>Authors</title>
+
+    <simplelist type="vert">
+      <member>Iadine Chadès, Marie-Josée Cros, Frédérick Garcia, Régis
+      Sabbadin - INRA</member>
+    </simplelist>
+  </refsection>
+</refentry>
